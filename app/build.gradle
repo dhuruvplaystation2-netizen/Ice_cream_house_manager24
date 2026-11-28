@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+
+def driveOAuthClientId = (project.findProperty('driveOAuthClientId') ?: 'REPLACE_WITH_ANDROID_OAUTH_CLIENT_ID').toString().trim()
+def driveOAuthClientIdPrefix = driveOAuthClientId.replace('.apps.googleusercontent.com', '')
+
+android {
+    namespace 'com.icecreamhouse.manager'
+    compileSdk 35
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        applicationId 'com.icecreamhouse.manager'
+        minSdk 23
+        targetSdk 35
+        versionCode 24
+        versionName '24.0-checkout-print-add-items-manual-sync-delete-fix'
+        buildConfigField 'String', 'DRIVE_OAUTH_CLIENT_ID', '"' + driveOAuthClientId + '"'
+        manifestPlaceholders = [appAuthRedirectScheme: 'com.googleusercontent.apps.' + driveOAuthClientIdPrefix]
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.documentfile:documentfile:1.0.1'
+    implementation 'net.openid:appauth:0.11.1'
+}
