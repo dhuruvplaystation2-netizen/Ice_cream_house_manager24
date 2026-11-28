@@ -1,6 +1,8 @@
-plugins { id 'com.android.application' }
+plugins { 
+    id 'com.android.application' 
+}
 
-def driveOAuthClientId = (project.findProperty('driveOAuthClientId') ?: 'REPLACE_WITH_ANDROID_OAUTH_CLIENT_ID').toString().trim()
+def driveOAuthClientId = (project.findProperty('driveOAuthClientId') ?: '956367274805-9p4hua6o42rcj5rnspv8u2e4tpi1ouo0.apps.googleusercontent.com').toString().trim()
 def driveOAuthClientIdPrefix = driveOAuthClientId.replace('.apps.googleusercontent.com', '')
 
 android {
@@ -11,8 +13,8 @@ android {
         applicationId 'com.icecreamhouse.manager'
         minSdk 23
         targetSdk 35
-        versionCode 24
-        versionName '24.0-checkout-print-add-items-manual-sync-delete-fix'
+        versionCode 19
+        versionName '19.0-fire-oauth'
         buildConfigField 'String', 'DRIVE_OAUTH_CLIENT_ID', '"' + driveOAuthClientId + '"'
         manifestPlaceholders = [appAuthRedirectScheme: 'com.googleusercontent.apps.' + driveOAuthClientIdPrefix]
     }
@@ -22,4 +24,13 @@ dependencies {
     implementation 'androidx.core:core:1.15.0'
     implementation 'androidx.documentfile:documentfile:1.0.1'
     implementation 'net.openid:appauth:0.11.1'
+    
+    // 1. Explicitly forces all underlying Kotlin modules to align versions
+    implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")
+}
+
+// 2. Global rule to cleanly strip out duplicate legacy extension blocks completely
+configurations.all {
+    exclude group: "org.jetbrains.kotlin", module: "kotlin-stdlib-jdk7"
+    exclude group: "org.jetbrains.kotlin", module: "kotlin-stdlib-jdk8"
 }
