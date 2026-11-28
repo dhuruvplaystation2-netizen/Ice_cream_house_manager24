@@ -245,7 +245,9 @@ public class MainActivity extends Activity {
         String dl=discountType.equals("AMOUNT")?"Discount: ₹"+money(discountAmount):"Discount: "+money(discountPct)+"% (₹"+money(discountAmount)+")";
         new AlertDialog.Builder(this).setTitle("Order completed").setMessage("Bill #"+id+" saved successfully.\nBefore discount: ₹"+money(finalSubtotal)+"\n"+dl+"\nAfter discount: ₹"+money(finalTotal)+"\n\nPrint this bill?")
             .setPositiveButton("PRINT BILL",(dd,ww)->{printThermal(id,billLines,finalSubtotal,discountPct,discountAmount,finalTotal,payment);cart.clear();billing();})
+            .setNegativeButton("DONE / SKIP PRINT",(dd,ww)->{cart.clear();billing();}).setCancelable(false).show();
     }
+
 
     void menuPage(){
         base("MENU & ITEMS");TextView intro=tv("Organize your menu by category. Tap a category to manage its items.",13);intro.setTextColor(Color.rgb(105,105,110));content.addView(intro);
