@@ -237,14 +237,14 @@ public class MainActivity extends Activity {
         final ArrayList<CartLine> billLines=new ArrayList<>();
         for(CartLine line:cart) billLines.add(new CartLine(line.i,line.qty));
         double subtotal=0;for(CartLine line:billLines)subtotal+=line.i.price*line.qty;
-        long id=db.saveBill(billLines,subtotal,discountPct,discountAmount,finalTotal,payment,discountType);
-        File pdf=makePdf(id,billLines,subtotal,discountPct,discountAmount,finalTotal,payment);
+        final double finalSubtotal=subtotal;
+        long id=db.saveBill(billLines,finalSubtotal,discountPct,discountAmount,finalTotal,payment,discountType);
+        File pdf=makePdf(id,billLines,finalSubtotal,discountPct,discountAmount,finalTotal,payment);
         if(pdf!=null)sendToDrive(pdf,"bill_"+id+".pdf");
         toast("Bill #"+id+" saved");
         String dl=discountType.equals("AMOUNT")?"Discount: ₹"+money(discountAmount):"Discount: "+money(discountPct)+"% (₹"+money(discountAmount)+")";
-        new AlertDialog.Builder(this).setTitle("Order completed").setMessage("Bill #"+id+" saved successfully.\nBefore discount: ₹"+money(subtotal)+"\n"+dl+"\nAfter discount: ₹"+money(finalTotal)+"\n\nPrint this bill?")
-            .setPositiveButton("PRINT BILL",(dd,ww)->{printThermal(id,billLines,subtotal,discountPct,discountAmount,finalTotal,payment);cart.clear();billing();})
-            .setNegativeButton("DONE / SKIP PRINT",(dd,ww)->{cart.clear();billing();}).setCancelable(false).show();
+        new AlertDialog.Builder(this).setTitle("Order completed").setMessage("Bill #"+id+" saved successfully.\nBefore discount: ₹"+money(finalSubtotal)+"\n"+dl+"\nAfter discount: ₹"+money(finalTotal)+"\n\nPrint this bill?")
+            .setPositiveButton("PRINT BILL",(dd,ww)->{printThermal(id,billLines,finalSubtotal,discountPct,discountAmount,finalTotal,payment);cart.clear();billing();})
     }
 
     void menuPage(){
