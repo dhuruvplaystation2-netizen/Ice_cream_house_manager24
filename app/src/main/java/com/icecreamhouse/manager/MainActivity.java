@@ -1,5 +1,8 @@
 package com.icecreamhouse.manager;
 
+import android.database.sqlite.SQLiteOpenHelper;
+import android.graphics.drawable.GradientDrawable;
+import android.app.job.JobParameters;
 import android.Manifest;
 import android.app.*;
 import android.bluetooth.*;
